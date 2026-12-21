@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфоліо</title>
+
+  <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main>
+
+    <!-- <hr class="divider"> -->
+
+    <!-- ===== Блок 0 ===== -->
+    <!-- <section class="series">
+      <div class="container">
+        <h2 class="series__title">Серії робіт N2</h2>
+
+          <figure class="work work--group">
+            <img src="images/jelly-1.png" alt="Серія 2, робота 2" loading="lazy">
+            <img src="images/jelly-2.png" alt="Серія 2, робота 3" loading="lazy">
+            <img src="images/jelly-3.png" alt="Серія 2, робота 4" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section> -->
+
+
+    <!-- ===== Блок 3 ===== -->
+    <section class="series">
+      <div class="container">
+        <h1 class="title">Collection • Digital Painting</h2>
+        <h2 class="nameOfArtist">Portfolio by Kazaeva Kateryna</h2>
+
+        <div class="series__works">
+          <figure class="work">
+            <img src="images/tree-on-the-air.jpg" alt="series-mental-health, work-1" loading="lazy">
+          </figure>
+        </div>
+
+        <figure class="work work--group">
+          <img src="images/22sep2023.png" alt="Серія 2, робота 2" loading="lazy">
+          <img src="images/twins.png" alt="Серія 2, робота 3" loading="lazy">
+        </figure>
+        
+        <div class="series__works">
+          <figure class="work">
+            <img src="images/23oct2023.jpg" alt="series-mental-health, work-1" loading="lazy">
+          </figure>
+        </div>        
+
+        <figure class="work work--group">
+          <img src="images/black-cat.jpg" alt="Серія 2, робота 2" loading="lazy">
+          <img src="images/persimmon.png" alt="Серія 2, робота 2" loading="lazy">
+        </figure>
+
+        <figure class="work work--group">
+          <img src="images/mind-mental.jpeg" alt="Серія 2, робота 2" loading="lazy">
+        </figure>
+
+        <figure class="work work--group">
+          <img src="images/mind-mental-two-sides.jpeg" alt="Серія 2, робота 2" loading="lazy">
+        </figure>
+
+        <figure class="work work--group">
+          <img src="images/jelly-1.png" alt="Серія 2, робота 2" loading="lazy">
+          <img src="images/jelly-2.png" alt="Серія 2, робота 3" loading="lazy">
+        </figure>
+
+        <figure class="work work--group">
+          <img src="images/jelly-3.png" alt="Серія 2, робота 4" loading="lazy">
+        </figure>
+
+        <p>&nbsp;</p>
+        <h2 class="nameOfArtist">Thank you for watching ~</h2>
+
+      </div>
+    </section>
+
+
+
+    <!-- <hr class="divider"> -->
+
+  </main>
+
+    <script>
+    document.querySelectorAll('.work--group img').forEach(function (img) {
+      function setRatio() {
+        if (img.naturalWidth && img.naturalHeight) {
+          img.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight);
+        }
+      }
+      if (img.complete) setRatio();
+      img.addEventListener('load', setRatio);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* ===== Змінні: тут легко поміняти кольори й розміри ===== */
+:root {
+  --text: #444444;          /* колір заголовків і лінії */
+  --bg: #ffffff;            /* фон сторінки */
+  --placeholder: #d9d9d9;   /* сірий фон під картинкою */
+  /* --content-width: 745px; */
+  --content-width: 745px;   /* ширина колонки з роботами */
+  --gap: 45px;              /* відстань між роботами */  
+  /* --font: "IBM Plex Mono", ui-monospace, "Courier New", monospace; */
+}
+
+/* ===== Базове скидання ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* font-family: var(--font); */
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+img{
+  margin: 8px 0;
+  border-radius: 5px;
+}
+
+/* ===== Контейнер по центру ===== */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-width) + 48px); /* + бокові відступи */
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== Серія ===== */
+.series {
+  padding: 56px 0 80px;
+}
+
+.series + .divider + .series {
+  padding-top: 80px;
+}
+
+.title {
+  margin: 0 0 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: rgb(149, 149, 149);
+}
+
+.nameOfArtist{
+  margin: -5px 0 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: #444444;
+}
+
+.series__works {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* ===== Робота ===== */
+.work {
+  margin: 0;
+}
+
+.work img {
+  display: block;
+  width: 100%;
+  height: auto;               /* картинка зберігає свої пропорції */
+  background: var(--placeholder);
+}
+
+/* ===== Кілька робіт в одному блоці =====
+   Усі картинки в ряду однакової висоти й разом займають усю ширину.
+   Ширина кожної пропорційна її співвідношенню сторін (--ratio),
+   яке скрипт у index.html виставляє автоматично. */
+.work--group {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.work--group img {
+  flex: var(--ratio, 1) 1 0;  /* ширша картинка отримує більше місця */
+  min-width: 0;
+  width: auto;
+}
+
+/* ===== Розділювальна лінія на всю ширину ===== */
+.divider {
+  margin: 0;
+  border: 0;
+  height: 1px;
+  background: #dfdfdf;
+}
+
+/* ===== Мобільні екрани ===== */
+@media (max-width: 600px) {
+  :root {
+    --gap: 28px;
+  }
+
+  .series {
+    padding: 40px 0 56px;
+  }
+
+  .series + .divider + .series {
+    padding-top: 56px;
+  }
+
+  .series__title {
+    font-size: 20px;
+    margin-bottom: 28px;
+  }
+
+  .divider {
+    height: 3px;
+  }
+
+  /* на телефоні — роботи групи одна під одною на всю ширину */
+  .work--group {
+    flex-direction: column;
+    gap: var(--gap);
+  }
+
+  .work--group img {
+    flex: none;
+    width: 100%;
+  }
+}
